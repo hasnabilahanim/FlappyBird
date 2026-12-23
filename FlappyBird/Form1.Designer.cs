@@ -1,6 +1,6 @@
 ﻿namespace FlappyBird
 {
-    partial class Form1
+    partial class FlappyBird
     {
         /// <summary>
         ///  Required designer variable.
@@ -29,11 +29,29 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            gameTimer = new System.Windows.Forms.Timer(components);
+            SuspendLayout();
+            // 
+            // gameTimer
+            // 
+            gameTimer.Enabled = true;
+            gameTimer.Interval = 20;
+            gameTimer.Tick += gameTimer_Tick;
+            // 
+            // FlappyBird
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            BackColor = Color.Aqua;
+            ClientSize = new Size(482, 653);
+            Name = "FlappyBird";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private System.Windows.Forms.Timer gameTimer;
     }
 }

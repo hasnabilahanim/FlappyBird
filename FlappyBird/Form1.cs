@@ -1,10 +1,15 @@
 namespace FlappyBird
 {
-    public partial class Form1 : Form
+    public partial class FlappyBird : Form
     {
-        public Form1()
+        public FlappyBird()
         {
             InitializeComponent();
+        }
+
+        private void gameTimer_Tick(object sender, EventArgs e)
+        {
+
         }
     }
 }

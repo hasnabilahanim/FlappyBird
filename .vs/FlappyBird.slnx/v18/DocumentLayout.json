@@ -3,8 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\lenovo\\OneDrive\\Documents\\- HASNA\\ITS\\SEM 3\\OOP\\FlappyBird\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{032E1DF2-3A11-4FE1-A70D-13C69986BE68}|FlappyBird\\FlappyBird.csproj|c:\\users\\lenovo\\onedrive\\documents\\- hasna\\its\\sem 3\\oop\\flappybird\\flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{032E1DF2-3A11-4FE1-A70D-13C69986BE68}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{F156009B-C918-3717-118E-CF981372B6EA}|FlappyBird\\FlappyBird.csproj|c:\\users\\lenovo\\onedrive\\documents\\- hasna\\its\\sem 3\\oop\\flappybird\\flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F156009B-C918-3717-118E-CF981372B6EA}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F156009B-C918-3717-118E-CF981372B6EA}|FlappyBird\\FlappyBird.csproj|c:\\users\\lenovo\\onedrive\\documents\\- hasna\\its\\sem 3\\oop\\flappybird\\flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F156009B-C918-3717-118E-CF981372B6EA}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F156009B-C918-3717-118E-CF981372B6EA}|FlappyBird\\FlappyBird.csproj|c:\\users\\lenovo\\onedrive\\documents\\- hasna\\its\\sem 3\\oop\\flappybird\\flappybird\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F156009B-C918-3717-118E-CF981372B6EA}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,8 +22,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\lenovo\\OneDrive\\Documents\\- HASNA\\ITS\\SEM 3\\OOP\\FlappyBird\\FlappyBird\\Form1.cs",
+              "RelativeDocumentMoniker": "FlappyBird\\Form1.cs",
+              "ToolTip": "C:\\Users\\lenovo\\OneDrive\\Documents\\- HASNA\\ITS\\SEM 3\\OOP\\FlappyBird\\FlappyBird\\Form1.cs",
+              "RelativeToolTip": "FlappyBird\\Form1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T07:40:48.839Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\lenovo\\OneDrive\\Documents\\- HASNA\\ITS\\SEM 3\\OOP\\FlappyBird\\FlappyBird\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "FlappyBird\\Form1.Designer.cs",
+              "ToolTip": "C:\\Users\\lenovo\\OneDrive\\Documents\\- HASNA\\ITS\\SEM 3\\OOP\\FlappyBird\\FlappyBird\\Form1.Designer.cs",
+              "RelativeToolTip": "FlappyBird\\Form1.Designer.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAArwCYAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T07:46:45.919Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -25,7 +62,7 @@
               "ToolTip": "C:\\Users\\lenovo\\OneDrive\\Documents\\- HASNA\\ITS\\SEM 3\\OOP\\FlappyBird\\FlappyBird\\Form1.cs [Design]",
               "RelativeToolTip": "FlappyBird\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T07:21:49.818Z",
+              "WhenOpened": "2026-12-23T07:50:03.959Z",
               "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             }

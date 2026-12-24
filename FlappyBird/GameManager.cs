@@ -2,8 +2,8 @@ namespace FlappyBird
 {
     public class GameManager
     {
-        private const int Celah = 170;
-        private const int JedaPipa = 90;
+        private const int Celah = 300;
+        private const int JedaPipa = 55;
 
         private readonly List<ObjekGame> daftarObjek = new();
         private readonly Burung burung = new();
@@ -42,10 +42,10 @@ namespace FlappyBird
         // membuat pipa atas dan bawah dengan celah acak
         private void TambahPipa()
         {
-            int atas = acak.Next(60, tinggiLayar - Celah - 60);
-            int bawah = atas + Celah;
-            daftarObjek.Add(new Pipa(lebarLayar, 0, atas, true));
-            daftarObjek.Add(new Pipa(lebarLayar, bawah, tinggiLayar - bawah, false));
+            int tinggi = acak.Next(150, tinggiLayar - Celah);
+            bool diAtas = acak.Next(2) == 0;
+            float y = diAtas ? 0 : tinggiLayar - tinggi;
+            daftarObjek.Add(new Pipa(lebarLayar, y, tinggi, true));
         }
 
         private void TambahItem()

@@ -48,11 +48,19 @@ namespace FlappyBird
             daftarObjek.Add(new Pipa(lebarLayar, bawah, tinggiLayar - bawah, false));
         }
 
-        // jalan tiap tick: munculkan pipa, gerakkan objek, cek tabrakan, tambah skor, buang pipa yang sudah lewat
+        private void TambahItem()
+        {
+            int y = acak.Next(150, tinggiLayar - 150);
+            daftarObjek.Add(new Koin(lebarLayar, y));
+        }
+
+        // jalan tiap tick: munculkan pipa, gerakkan objek, cek tabrakan, tambah skor, buang pipa yang sudah lewat, tambah koin
         public void Update()
         {
             if (GameOver) return;
-            if (hitunganTick++ % JedaPipa == 0) TambahPipa();
+            if (hitunganTick % JedaPipa == 0) TambahPipa();
+            if (hitunganTick % JedaPipa == JedaPipa / 2) TambahItem();
+            hitunganTick++;
 
             foreach (ObjekGame objek in daftarObjek)
                 objek.Bergerak();
@@ -63,9 +71,17 @@ namespace FlappyBird
                 if (pipa.CekDilewati(burung.X)) Skor++;
             }
 
+            // koin menambah 5 skor
+            foreach (Koin koin in daftarObjek.OfType<Koin>())
+                if (!koin.Diambil && burung.Area.IntersectsWith(koin.Area))
+                {
+                    koin.Ambil();
+                    Skor += 5;
+                }
+
             if (burung.Y < 0 || burung.Area.Bottom > tinggiLayar) GameOver = true;
 
-            daftarObjek.RemoveAll(o => o.Area.Right < 0);
+            daftarObjek.RemoveAll(o => o.Area.Right < 0 || o is Koin { Diambil: true });
         }
 
         public void Gambar(Graphics g)

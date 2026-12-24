@@ -18,8 +18,18 @@ namespace FlappyBird
         // geser kiri
         public override void Bergerak() => X -= 4;
 
+        private static readonly Image spriteBawah = MuatGambar("pipe.png");
+        private static readonly Image spriteAtas = Balik(spriteBawah);
+
+        private static Image Balik(Image asli)
+        {
+            var salinan = (Image)asli.Clone();
+            salinan.RotateFlip(RotateFlipType.RotateNoneFlipY);
+            return salinan;
+        }
+
         public override void Gambar(Graphics g) =>
-            g.FillRectangle(Brushes.ForestGreen, Area);
+            g.DrawImage(Y == 0 ? spriteAtas : spriteBawah, Area);
 
         public bool CekDilewati(float posisiX)
         {

@@ -14,6 +14,7 @@ namespace FlappyBird
 
         public int Skor { get; private set; }
         public bool GameOver { get; private set; }
+        public int JumlahKoin { get; private set; }
 
         public GameManager(int lebar, int tinggi)
         {
@@ -30,6 +31,7 @@ namespace FlappyBird
             daftarObjek.Add(burung);
             hitunganTick = 0;
             Skor = 0;
+            JumlahKoin = 0;
             GameOver = false;
         }
 
@@ -71,12 +73,11 @@ namespace FlappyBird
                 if (pipa.CekDilewati(burung.X)) Skor++;
             }
 
-            // koin menambah 5 skor
             foreach (Koin koin in daftarObjek.OfType<Koin>())
                 if (!koin.Diambil && burung.Area.IntersectsWith(koin.Area))
                 {
                     koin.Ambil();
-                    Skor += 5;
+                    JumlahKoin++;
                 }
 
             if (burung.Y < 0 || burung.Area.Bottom > tinggiLayar) GameOver = true;
@@ -91,6 +92,7 @@ namespace FlappyBird
 
             using var font = new Font("Arial", 18, FontStyle.Bold);
             g.DrawString($"Skor: {Skor}", font, Brushes.Black, 10, 10);
+            g.DrawString($"Koin: {JumlahKoin}", font, Brushes.DarkOrange, 10, 40);
             if (GameOver){
                 g.DrawString("Game Over!", font, Brushes.Red, 110, 280);
                 g.DrawString("Tekan R untuk restart", font, Brushes.Red, 110, 320);

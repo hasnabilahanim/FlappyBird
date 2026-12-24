@@ -11,5 +11,9 @@ namespace FlappyBird
 
         public abstract void Bergerak();
         public abstract void Gambar(Graphics g);
+
+        protected static Image MuatGambar(string nama) =>
+            Image.FromFile(Path.Combine(AppContext.BaseDirectory,
+                "Gambar", "Gufiao_CuteFlappy_Free", nama));
     }
 }

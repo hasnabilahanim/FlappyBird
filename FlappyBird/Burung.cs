@@ -24,7 +24,7 @@ namespace FlappyBird
             Y += kecepatan;
         }
 
-        public override void Gambar(Graphics g) =>
-            g.FillEllipse(Brushes.Gold, Area);
+        private static readonly Image sprite = MuatGambar("flappy00.png");
+        public override void Gambar(Graphics g) => g.DrawImage(sprite, Area);
     }
 }

@@ -17,3 +17,12 @@ C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\o
 C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\obj\Debug\net10.0-windows\FlappyBird.genruntimeconfig.cache
 C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\obj\Debug\net10.0-windows\ref\FlappyBird.dll
 C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\obj\Debug\net10.0-windows\FlappyBird.csproj.Up2Date
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\flappy00.png
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\flappy01.png
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\flappy02.png
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\flappy03.png
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\flappy04.png
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\flappy05.png
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\ground.png
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\mounts.png
+C:\Users\lenovo\OneDrive\Documents\- HASNA\ITS\SEM 3\OOP\FlappyBird\FlappyBird\bin\Debug\net10.0-windows\Gambar\Gufiao_CuteFlappy_Free\pipe.png

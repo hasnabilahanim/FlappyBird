@@ -2,7 +2,10 @@ namespace FlappyBird
 {
     public class GameManager
     {
-        private const int Celah = 300;
+        private const int CelahNormal = 170;
+        private const int DurasiBuff = 400;
+        private int celah;
+        private int sisaBuff;
         private const int JedaPipa = 55;
 
         private readonly List<ObjekGame> daftarObjek = new();
@@ -29,10 +32,32 @@ namespace FlappyBird
             daftarObjek.Clear();
             burung.Reset();
             daftarObjek.Add(burung);
+            AkhiriBuff();
             hitunganTick = 0;
             Skor = 0;
             JumlahKoin = 0;
             GameOver = false;
+        }
+
+        public void LonggarkanCelah()
+        {
+            AkhiriBuff();
+            celah = 400;
+            sisaBuff = DurasiBuff;
+        }
+
+        public void KecilkanBurung()
+        {
+            AkhiriBuff();
+            burung.Mengecil();
+            sisaBuff = DurasiBuff;
+        }
+
+        private void AkhiriBuff()
+        {
+            celah = CelahNormal;
+            burung.UkuranNormal();
+            sisaBuff = 0;
         }
 
         // meneruskan tombol Spasi ke burung
@@ -44,7 +69,7 @@ namespace FlappyBird
         // membuat pipa atas dan bawah dengan celah acak
         private void TambahPipa()
         {
-            int tinggi = acak.Next(150, tinggiLayar - Celah);
+            int tinggi = acak.Next(150, tinggiLayar - celah);
             bool diAtas = acak.Next(2) == 0;
             float y = diAtas ? 0 : tinggiLayar - tinggi;
             daftarObjek.Add(new Pipa(lebarLayar, y, tinggi, true));
@@ -53,7 +78,10 @@ namespace FlappyBird
         private void TambahItem()
         {
             int y = acak.Next(150, tinggiLayar - 150);
-            daftarObjek.Add(new Koin(lebarLayar, y));
+            int pilihan = acak.Next(6);
+            if (pilihan == 0) daftarObjek.Add(new BuffCelah(lebarLayar, y));
+            else if (pilihan == 1) daftarObjek.Add(new BuffKecil(lebarLayar, y));
+            else daftarObjek.Add(new Koin(lebarLayar, y));
         }
 
         // jalan tiap tick: munculkan pipa, gerakkan objek, cek tabrakan, tambah skor, buang pipa yang sudah lewat, tambah koin
@@ -63,6 +91,8 @@ namespace FlappyBird
             if (hitunganTick % JedaPipa == 0) TambahPipa();
             if (hitunganTick % JedaPipa == JedaPipa / 2) TambahItem();
             hitunganTick++;
+
+            if (sisaBuff > 0 && --sisaBuff == 0) AkhiriBuff();
 
             foreach (ObjekGame objek in daftarObjek)
                 objek.Bergerak();
@@ -80,10 +110,14 @@ namespace FlappyBird
                     JumlahKoin++;
                 }
 
+            foreach (Buff buff in daftarObjek.OfType<Buff>())
+            if (!buff.Diambil && burung.Area.IntersectsWith(buff.Area)) buff.Ambil(this);
+
             if (burung.Y < 0 || burung.Area.Bottom > tinggiLayar) GameOver = true;
 
-            daftarObjek.RemoveAll(o => o.Area.Right < 0 || o is Koin { Diambil: true });
-        }
+            daftarObjek.RemoveAll(o => o.Area.Right < 0
+                || o is Koin { Diambil: true }
+                || o is Buff { Diambil: true });        }
 
         public void Gambar(Graphics g)
         {

@@ -11,12 +11,13 @@ namespace FlappyBird
         {
             X = 100;
             Y = 300;
-            Lebar = 40;
-            Tinggi = 30;
+            UkuranNormal();
             kecepatan = 0;
         }
 
         public void Lompat() => kecepatan = -8;
+        public void Mengecil() { Lebar = 24; Tinggi = 18; }
+        public void UkuranNormal() { Lebar = 40; Tinggi = 30; }
 
         public override void Bergerak()
         {

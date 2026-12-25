@@ -19,10 +19,15 @@ namespace FlappyBird
         public bool GameOver { get; private set; }
         public int JumlahKoin { get; private set; }
 
+        public int SkorTertinggi { get; private set; }
+        private readonly string fileSkor = Path.Combine(AppContext.BaseDirectory, "skor.txt");
+
         public GameManager(int lebar, int tinggi)
         {
             lebarLayar = lebar;
             tinggiLayar = tinggi;
+            if (File.Exists(fileSkor) && int.TryParse(File.ReadAllText(fileSkor), out int tersimpan))
+                SkorTertinggi = tersimpan;
             Mulai();
         }
 
@@ -66,7 +71,7 @@ namespace FlappyBird
             if (!GameOver) burung.Lompat();
         }
 
-        // membuat pipa atas dan bawah dengan celah acak
+        // membuat pipa dengan celah acak
         private void TambahPipa()
         {
             int tinggi = acak.Next(150, tinggiLayar - celah);
@@ -115,6 +120,12 @@ namespace FlappyBird
 
             if (burung.Y < 0 || burung.Area.Bottom > tinggiLayar) GameOver = true;
 
+            if (GameOver && Skor > SkorTertinggi)
+            {
+                SkorTertinggi = Skor;
+                File.WriteAllText(fileSkor, SkorTertinggi.ToString());
+            }
+
             daftarObjek.RemoveAll(o => o.Area.Right < 0
                 || o is Koin { Diambil: true }
                 || o is Buff { Diambil: true });        }
@@ -127,6 +138,9 @@ namespace FlappyBird
             using var font = new Font("Arial", 18, FontStyle.Bold);
             g.DrawString($"Skor: {Skor}", font, Brushes.Black, 10, 10);
             g.DrawString($"Koin: {JumlahKoin}", font, Brushes.DarkOrange, 10, 40);
+            string teks = $"Tertinggi: {SkorTertinggi}";
+                float x = lebarLayar - g.MeasureString(teks, font).Width - 10;
+                g.DrawString(teks, font, Brushes.DarkBlue, x, 10);
             if (GameOver){
                 g.DrawString("Game Over!", font, Brushes.Red, 110, 280);
                 g.DrawString("Tekan R untuk restart", font, Brushes.Red, 110, 320);
